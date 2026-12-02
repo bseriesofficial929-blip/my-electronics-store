@@ -225,4 +225,208 @@ export default function ElectronicsStore() {
             { camera: { position: [0, 1.5, 4.2], fov: 45 } },
             h("ambientLight", { intensity: 0.7 }),
           h("directionalLight", { position:[5,5,5], intensity: 1.5, color: "#06b6d4" }),
+            h("pointLight", { position: [-5, -5, -5], intensity: 1, color: "#f59e0b" }),
+            h(Industrial3DCore),
+            h(OrbitControls, { enableZoom: false })
+          )
+        )
+      )
+    ),
+    h(
+      "main",
+      { id: "catalog", className: "max-w-7xl mx-auto px-4 py-14" },
+      h(
+        "div",
+        { className: "flex flex-wrap items-center justify-between gap-4 mb-8" },
+        h("h3", { className: "text-2xl font-bold flex items-center gap-2" }, h(Wrench, { className: "w-6 h-6 text-amber-400" }), " Industrial Inventory"),
+        h(
+          "div",
+          { className: "flex flex-wrap gap-2" },
+          ["All", "Electronics", "Hardware", "Power Tools"].map((cat) =>
+            h(
+              "button",
+              {
+                key: cat,
+                onClick: () => setSelectedCategory(cat),
+                className:
+                  selectedCategory === cat
+                    ? "px-4 py-1.5 rounded-lg text-sm font-bold bg-cyan-500 text-slate-950 transition"
+                    : "px-4 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition"
+              },
+              cat
+            )
+          )
+        )
+      ),
+      h(
+        "div",
+        { className: "grid sm:grid-cols-2 lg:grid-cols-4 gap-6" },
+        filteredProducts.map((product) =>
+          h(
+            "div",
+            { key: product.id, className: "bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-5 flex flex-col justify-between transition group" },
+            h(
+              "div",
+              null,
+              h(
+                "div",
+                { className: "flex justify-between items-center text-xs mb-3" },
+                h("span", { className: "font-mono text-slate-400" }, product.sku),
+                h(
+                  "span",
+                  {
+                    className:
+                      product.stock === "In Stock"
+                        ? "px-2 py-0.5 rounded font-semibold bg-emerald-500/10 text-emerald-400"
+                        : "px-2 py-0.5 rounded font-semibold bg-amber-500/10 text-amber-400"
+                  },
+                  product.stock
+                )
+              ),
+              h("span", { className: "text-xs text-cyan-400 font-semibold" }, product.category),
+              h("h4", { className: "text-base font-bold text-white mt-1 group-hover:text-cyan-300 transition" }, product.name),
+              h("p", { className: "text-xs text-slate-400 mt-2 bg-slate-950/60 p-2 rounded border border-slate-800/80" }, product.spec)
+            ),
+            h(
+              "div",
+              { className: "mt-5 pt-4 border-t border-slate-800 flex items-center justify-between" },
+              h("span", { className: "text-lg font-extrabold text-amber-400" }, "৳ ", product.price),
+              h(
+                "button",
+                {
+                  onClick: () => addToCart(product),
+                  className: "bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-lg transition"
+                },
+                "+ Add to Cart"
+              )
+            )
+          )
+        )
+      )
+    ),
+    h(
+      "section",
+      { id: "bulk", className: "max-w-7xl mx-auto px-4 pb-16" },
+      h(
+        "div",
+        { className: "bg-gradient-to-r from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6" },
+        h(
+          "div",
+          null,
+          h("h3", { className: "text-2xl font-bold text-white" }, "Factory & Bulk Wholesale Orders"),
+          h("p", { className: "text-slate-300 text-sm mt-1" }, "Need bulk electronic components or custom hardware kits? Contact our engineering desk.")
+        ),
+        h(
+          "a",
+          { href: "tel:+8801700000000", className: "flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3 rounded-lg whitespace-nowrap transition" },
+          h(PhoneCall, { className: "w-4 h-4" }),
+          " Call Wholesale Desk"
+        )
+      )
+    ),
+    h(
+      "footer",
+      { className: "bg-slate-950 border-t border-slate-800 py-8 px-4 text-xs text-slate-400" },
+      h(
+        "div",
+        { className: "max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4" },
+        h("p", null, "© ", new Date().getFullYear(), " ElectroCore Industrial Ltd. All Rights Reserved."),
+        h(
+          "div",
+          { className: "flex items-center gap-4" },
+          h("span", { className: "flex items-center gap-1 text-emerald-400" }, h(ShieldCheck, { className: "w-4 h-4" }), " Verified Hardware"),
+          h("span", { className: "flex items-center gap-1 text-cyan-400" }, h(Truck, { className: "w-4 h-4" }), " Fast Delivery")
+        )
+      )
+    ),
+    isCartOpen &&
+      h(
+        "div",
+        { className: "fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end" },
+        h(
+          "div",
+          { className: "w-full max-w-md bg-slate-900 border-l border-slate-800 h-full flex flex-col justify-between p-6 overflow-y-auto" },
+          h(
+            "div",
+            null,
+            h(
+              "div",
+              { className: "flex items-center justify-between border-b border-slate-800 pb-4" },
+              h("h3", { className: "text-lg font-bold flex items-center gap-2" }, h(ShoppingCart, { className: "w-5 h-5 text-cyan-400" }), " Secure Checkout"),
+              h("button", { onClick: () => setIsCartOpen(false), className: "text-slate-400 hover:text-white" }, h(X, { className: "w-6 h-6" }))
+            ),
+            orderSuccess
+              ? h(
+                  "div",
+                  { className: "py-16 text-center space-y-3" },
+                  h(CheckCircle2, { className: "w-16 h-16 text-emerald-400 mx-auto" }),
+                  h("h4", { className: "text-xl font-bold text-white" }, "Order Confirmed!"),
+                  h("p", { className: "text-sm text-slate-400" }, "Your order has been encrypted and dispatched to our warehouse team.")
+                )
+              : cart.length === 0
+              ? h("p", { className: "text-center text-slate-400 py-12 text-sm" }, "Your industrial cart is empty.")
+              : h(
+                  React.Fragment,
+                  null,
+                  h(
+                    "div",
+                    { className: "space-y-3 my-4 max-h-60 overflow-y-auto pr-1" },
+                    cart.map(({ product, qty }) =>
+                      h(
+                        "div",
+                        { key: product.id, className: "flex items-center justify-between bg-slate-950 p-3 rounded-lg border border-slate-800" },
+                        h(
+                          "div",
+                          null,
+                          h("p", { className: "text-sm font-semibold text-white" }, product.name),
+                          h("p", { className: "text-xs text-amber-400" }, "৳ ", product.price * qty)
+                        ),
+                        h(
+                          "div",
+                          { className: "flex items-center gap-2" },
+                          h("button", { onClick: () => updateQty(product.id, -1), className: "p-1 bg-slate-800 rounded hover:bg-slate-700" }, h(Minus, { className: "w-3 h-3" })),
+                          h("span", { className: "text-sm font-bold w-5 text-center" }, qty),
+                          h("button", { onClick: () => updateQty(product.id, 1), className: "p-1 bg-slate-800 rounded hover:bg-slate-700" }, h(Plus, { className: "w-3 h-3" }))
+                        )
+                      )
+                    )
+                  ),
+                  h(
+                    "div",
+                    { className: "border-t border-slate-800 pt-3 mb-4 flex justify-between font-bold text-base" },
+                    h("span", null, "Total Payable:"),
+                    h("span", { className: "text-cyan-400" }, "৳ ", totalAmount)
+                  ),
+                  h(
+                    "form",
+                    { onSubmit: handleCheckout, className: "space-y-3" },
+                    h("input", {
+                      type: "text",
+                      required: true,
+                      placeholder: "Full Name / Company Name",
+                      value: customer.name,
+                      onChange: (e: React.ChangeEvent<HTMLInputElement>) => setCustomer({ ...customer, name: e.target.value }),
+                      className: "w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm"
+                    }),
+                    h("input", {
+                      type: "tel",
+                      required: true,
+                      placeholder: "Phone Number (01XXXXXXXXX)",
+                      value: customer.phone,
+                      onChange: (e: React.ChangeEvent<HTMLInputElement>) => setCustomer({ ...customer, phone: e.target.value }),
+                      className: "w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm"
+                    }),
+                    h("textarea", {
+                      required: true,
+                      rows: 2,
+                      placeholder: "Full Delivery Address",
+                      value: customer.address,
+                      onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => setCustomer({ ...customer, address: e.target.value }),
+                      className: "w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm"
+                    }),
+                    h(
+                      "select",
+                      {
+                        value: customer.payment,
+                        onChange: (e: React.ChangeEvent<HTMLSelectElement>) => setCustomer({ ...customer, payment: e.target.value }),
 
