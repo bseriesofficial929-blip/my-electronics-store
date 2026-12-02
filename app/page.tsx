@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Float, MeshDistortMaterial, Box, Torus, Cylinder } from "@react-three/drei";
+import { OrbitControls, Float, Box, Torus, Cylinder } from "@react-three/drei";
 import * as THREE from "three";
 import {
   ShoppingCart,
@@ -37,21 +37,17 @@ function Industrial3DCore() {
           <meshStandardMaterial color="#0f172a" metalness={0.9} roughness={0.2} />
         </Box>
         <Box args={[0.9, 0.35, 0.9]}>
-          <MeshDistortMaterial color="#06b6d4" distort={0.15} speed={2} metalness={0.8} roughness={0.1} />
+          <meshStandardMaterial color="#06b6d4" metalness={0.8} roughness={0.1} />
         </Box>
         <Torus args={[1.7, 0.08, 16, 64]} rotation={[Math.PI / 2, 0, 0]}>
           <meshStandardMaterial color="#f59e0b" metalness={0.95} roughness={0.15} />
         </Torus>
-        {[-0.6, -0.2, 0.2, 0.6].map((pos, i) => (
-          <React.Fragment key={i}>
-            <Cylinder args={[0.04, 0.04, 0.4]} position={[pos, 0, 0.95]} rotation={[Math.PI / 2, 0, 0]}>
-              <meshStandardMaterial color="#eab308" metalness={1} roughness={0.1} />
-            </Cylinder>
-            <Cylinder args={[0.04, 0.04, 0.4]} position={[pos, 0, -0.95]} rotation={[Math.PI / 2, 0, 0]}>
-              <meshStandardMaterial color="#eab308" metalness={1} roughness={0.1} />
-            </Cylinder>
-          </React.Fragment>
-        ))}
+        <Cylinder args={[0.05, 0.05, 2.2]} position={[0.4, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <meshStandardMaterial color="#eab308" metalness={1} roughness={0.1} />
+        </Cylinder>
+        <Cylinder args={[0.05, 0.05, 2.2]} position={[-0.4, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <meshStandardMaterial color="#eab308" metalness={1} roughness={0.1} />
+        </Cylinder>
       </group>
     </Float>
   );
@@ -61,26 +57,26 @@ interface Product {
   id: number;
   sku: string;
   name: string;
-  category: "Electronics" | "Hardware" | "Power Tools";
+  category: string;
   price: number;
   stock: string;
   spec: string;
 }
 
 const PRODUCTS: Product[] = [
-  { id: 1, sku: "EC-MCU-01", name: "ESP32-S3 Dual-Core WiFi/BLE Module", category: "Electronics", price: 850, stock: "In Stock", spec: "240MHz | 8MB PSRAM | Industrial Grade" },
-  { id: 2, sku: "EC-PWR-02", name: "MeanWell 24V 10A Industrial SMPS", category: "Electronics", price: 2450, stock: "In Stock", spec: "240W | Overload & Short-Circuit Protected" },
-  { id: 3, sku: "HW-TLS-03", name: "Brushless Cordless Impact Drill 21V", category: "Power Tools", price: 5800, stock: "In Stock", spec: "65Nm Torque | Dual Li-Ion Battery" },
-  { id: 4, sku: "HW-FST-04", name: "SS-304 Hex Bolt & Nut Assortment (250pcs)", category: "Hardware", price: 1350, stock: "In Stock", spec: "M4-M10 | Marine Grade Rust-Proof Steel" },
-  { id: 5, sku: "EC-SNS-05", name: "Industrial Ultrasonic Distance Sensor", category: "Electronics", price: 1120, stock: "Low Stock", spec: "IP67 Waterproof | 3cm - 450cm Range" },
-  { id: 6, sku: "HW-SLD-06", name: "Digital Temperature Soldering Station 60W", category: "Power Tools", price: 3200, stock: "In Stock", spec: "180°C - 480°C | ESD Safe Ceramic Heater" },
-  { id: 7, sku: "EC-RLY-07", name: "8-Channel Optocoupler Relay Board 12V", category: "Electronics", price: 690, stock: "In Stock", spec: "10A 250VAC | High Isolation Protection" },
-  { id: 8, sku: "HW-BRG-08", name: "Heavy-Duty Linear Guide Rail & Block", category: "Hardware", price: 1950, stock: "In Stock", spec: "HGR20 | 500mm Hardened Carbon Steel" },
+  { id: 1, sku: "EC-MCU-01", name: "ESP32-S3 Dual-Core WiFi Module", category: "Electronics", price: 850, stock: "In Stock", spec: "240MHz | 8MB PSRAM" },
+  { id: 2, sku: "EC-PWR-02", name: "MeanWell 24V 10A Industrial SMPS", category: "Electronics", price: 2450, stock: "In Stock", spec: "240W | Overload Protected" },
+  { id: 3, sku: "HW-TLS-03", name: "Brushless Impact Drill 21V", category: "Power Tools", price: 5800, stock: "In Stock", spec: "65Nm Torque | Dual Battery" },
+  { id: 4, sku: "HW-FST-04", name: "SS-304 Hex Bolt & Nut Kit (250pcs)", category: "Hardware", price: 1350, stock: "In Stock", spec: "M4-M10 | Rust-Proof Steel" },
+  { id: 5, sku: "EC-SNS-05", name: "Ultrasonic Distance Sensor IP67", category: "Electronics", price: 1120, stock: "Low Stock", spec: "Waterproof | 3cm - 450cm" },
+  { id: 6, sku: "HW-SLD-06", name: "Digital Soldering Station 60W", category: "Power Tools", price: 3200, stock: "In Stock", spec: "180C - 480C | ESD Safe" },
+  { id: 7, sku: "EC-RLY-07", name: "8-Channel Relay Board 12V", category: "Electronics", price: 690, stock: "In Stock", spec: "10A 250VAC | Optocoupler" },
+  { id: 8, sku: "HW-BRG-08", name: "Linear Guide Rail & Block HGR20", category: "Hardware", price: 1950, stock: "In Stock", spec: "500mm | Hardened Steel" }
 ];
 
 export default function ElectronicsStore() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [cart, setCart] = useState<{ product: Product; qty: number }[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [orderSuccess, setOrderSuccess] = useState(false);
@@ -146,7 +142,7 @@ export default function ElectronicsStore() {
         <span className="flex items-center gap-1.5 text-cyan-400">
           <Lock className="w-3.5 h-3.5" /> 256-Bit SSL Encrypted & DDoS Protected Store
         </span>
-        <span className="hidden sm:inline">Nationwide Express Industrial Delivery | B2B Bulk Support</span>
+        <span className="hidden sm:inline">Nationwide Express Industrial Delivery</span>
       </div>
 
       <header className="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800">
@@ -200,7 +196,7 @@ export default function ElectronicsStore() {
               <span className="text-amber-400">Hardware</span>
             </h2>
             <p className="text-slate-400 text-base sm:text-lg max-w-xl">
-              From industrial microcontrollers and power modules to heavy-duty engineering tools—engineered for reliability, delivered fast.
+              Industrial microcontrollers, power modules, and heavy-duty engineering tools delivered fast.
             </p>
             <div className="flex flex-wrap gap-4">
               <a
@@ -219,3 +215,12 @@ export default function ElectronicsStore() {
           </div>
 
           <div className="h-[320px] sm:h-[400px] w-full bg-slate-900/40 rounded-2xl border border-slate-800 relative overflow-hidden">
+            <span className="absolute top-3 left-3 z-10 text-[11px] text-slate-400 bg-slate-950/70 px-2.5 py-1 rounded border border-slate-800">
+              Interactive 3D Core (Drag to Rotate)
+            </span>
+            <Canvas camera={{ position: [0, 1.5, 4.2], fov: 45 }}>
+              <ambientLight intensity={0.7} />
+              <directionalLight position={[5, 5, 5]} intensity={1.5} color="#06b6d4" />
+              <pointLight position={[-5, -5, -5]} intensity={1} color="#f59e0b" />
+              <Industrial3DCore />
+              <OrbitControls enableZoom={false} />
