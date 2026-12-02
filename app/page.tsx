@@ -224,4 +224,5 @@ export default function ElectronicsStore() {
             Canvas,
             { camera: { position: [0, 1.5, 4.2], fov: 45 } },
             h("ambientLight", { intensity: 0.7 }),
-            h("directionalLight", { position:, intensity: 1.5, color: "#06b6d4" }),
+          h("directionalLight", { position:[5,5,5], intensity: 1.5, color: "#06b6d4" }),
+
