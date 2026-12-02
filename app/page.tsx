@@ -429,4 +429,23 @@ export default function ElectronicsStore() {
                       {
                         value: customer.payment,
                         onChange: (e: React.ChangeEvent<HTMLSelectElement>) => setCustomer({ ...customer, payment: e.target.value }),
+                        className: "w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm"
+                      },
+                      h("option", { value: "COD" }, "Cash on Delivery (COD)"),
+                      h("option", { value: "bKash" }, "bKash Merchant Payment"),
+                      h("option", { value: "Nagad" }, "Nagad Payment")
+                    ),
+                    h(
+                      "button",
+                      { type: "submit", className: "w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-2.5 rounded-lg transition flex items-center justify-center gap-2" },
+                      h(Lock, { className: "w-4 h-4" }),
+                      " Place Encrypted Order"
+                    )
+                  )
+                )
+          )
+        )
+      )
+  );
+}
 
