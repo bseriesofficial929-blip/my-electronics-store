@@ -1,9 +1,0 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-body {
-  background-color: #0b0f19;
-  color: #f8fafc;
-  overflow-x: hidden;
-}
