@@ -13,7 +13,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="antialiased selection:bg-cyan-500 selection:text-slate-950">
+      <head>
+        <script src="https://tailwindcss.com"></script>
+      </head>
+      <body className="antialiased bg-[#0B0F19] text-slate-100">
         {children}
       </body>
     </html>
